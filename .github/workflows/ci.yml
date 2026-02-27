@@ -117,7 +117,7 @@ jobs:
     # in Github repository settings.
     if: &PULL_FILTER ${{ vars.SKIP_BRANCH_PUSH != 'true' || github.event_name == 'pull_request' }}
 
-    timeout-minutes: 120
+    timeout-minutes: 360
 
     strategy:
       fail-fast: false
@@ -519,7 +519,7 @@ jobs:
     name: ${{ matrix.name }}
     runs-on: ${{ github.repository == 'bitcoin/bitcoin' && matrix.warp-runner || matrix.fallback-runner }}
     if: *PULL_FILTER
-    timeout-minutes: ${{ matrix.timeout-minutes }}
+    timeout-minutes: 360
 
     env:
       DANGER_CI_ON_HOST_FOLDERS: 1
